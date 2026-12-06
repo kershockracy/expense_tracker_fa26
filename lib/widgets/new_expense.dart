@@ -2,6 +2,10 @@ import 'package:expense_tracker_fa26/models/expense.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import 'dart:io';
+
+import 'package:flutter/cupertino.dart';
+
 final formatter = DateFormat.yMd();
 
 class NewExpense extends StatefulWidget {
@@ -40,31 +44,56 @@ class _NewExpenseState extends State<NewExpense> {
     });
   }
 
-  void _submitExpenseData() {
-    final enteredAmount = double.tryParse(_amountController.text);
-    final amountIsInvalid = enteredAmount == null || enteredAmount <= 0;
-    if (_titleController.text.trim().isEmpty ||
-        amountIsInvalid ||
-        _selectedDate == null) {
-      showDialog(
+  void _showDialog() {
+    if (Platform.isIOS) {
+      showCupertinoDialog(
         context: context,
-        builder: (ctx) => AlertDialog(
-          title: const Text("Invalid Input"),
+        builder: (ctx) => CupertinoAlertDialog(
+          title: const Text('Invalid Input!'),
           content: const Text(
-            "Please make sure to put in a valid title, price, and date",
+            'Please make sure valid title, amount, date were entered!',
           ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(ctx);
               },
-              child: Text("Okay!"),
+              child: const Text('Okay'),
             ),
           ],
         ),
       );
+    } else {
+      showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Invalid Input!'),
+          content: const Text(
+            'Please make sure valid title, amount, date were entered!',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(ctx);
+              },
+              child: const Text('Okay'),
+            ),
+          ],
+        ),
+      );
+    }
+  }
+
+  void _submitExpenseData() {
+    final enteredAmount = double.tryParse(_amountController.text);
+    final amountIsInvalid = enteredAmount == null || enteredAmount <= 0;
+    if (_titleController.text.trim().isEmpty ||
+        amountIsInvalid ||
+        _selectedDate == null) {
+      _showDialog();
       return;
     }
+
     //Save the stuff
     widget.onAddExpense(
       Expense(
