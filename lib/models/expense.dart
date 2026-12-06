@@ -35,11 +35,16 @@ class Expense {
 }
 
 class ExpenseBucket {
-  const ExpenseBucket({required this.category, required this.expense});
+  const ExpenseBucket({
+    required this.category, 
+    required this.expenses,
+    });
 
-  ExpenseBucket.forCategory(List<Expense> allExpenses, this.category)
-  : expense = allExpenses
-  .where(expense) => expense.category == category)
+  ExpenseBucket.forCategory(
+    List<Expense> allExpenses, 
+    this.category,
+    ) : expenses = allExpenses
+  .where((expense) => expense.category == category)
   .toList();
 
   final Category category;
@@ -53,4 +58,4 @@ class ExpenseBucket {
     return sum;
     }
   }
-}
+
