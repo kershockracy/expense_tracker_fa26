@@ -90,7 +90,7 @@ class _ExpensesState extends State<Expenses> {
       ),
       body: Column(
         children: [
-          Text("Chart Here..."),
+          Chart(expenses _registeredExpenses),
           Expanded(child: mainContent),
         ],
       ),
